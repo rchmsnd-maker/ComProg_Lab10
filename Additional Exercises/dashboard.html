@@ -1,0 +1,24 @@
+<h3>Welcome, {{ current_user.display_name }} ({{ current_user.role }})</h3>
+<img src="{{ url_for('static', filename='uploads/' + current_user.image_filename) }}" width="100">
+
+{% if current_user.role == 'admin' %}
+  <form action="/add_student" method="POST">
+    <input type="text" name="fullname" placeholder="Student Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <button type="submit">Add Student</button>
+  </form>
+{% endif %}
+
+<table>
+  {% for student in students %}
+    <tr>
+      <td>{{ student.fullname }}</td>
+      <td>{{ student.email }}</td>
+      <td>
+        {% if current_user.role == 'admin' %}
+          <a href="{{ url_for('delete_student', id=student.id) }}">Delete</a>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+</table>
